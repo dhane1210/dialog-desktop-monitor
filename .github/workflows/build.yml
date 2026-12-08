@@ -1,0 +1,38 @@
+name: Build desktop downloads
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to build
+        type: choice
+        default: windows
+        options:
+          - windows
+          - linux
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ${{ inputs.platform == 'windows' && 'windows-2022' || 'ubuntu-24.04' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-build.txt
+      - run: python -m PyInstaller --clean --noconfirm DialogMonitor.spec
+      - name: Package Windows
+        if: inputs.platform == 'windows'
+        shell: pwsh
+        run: Compress-Archive -LiteralPath dist/DialogMonitor.exe -DestinationPath DialogMonitor-windows-x64.zip
+      - name: Package Linux
+        if: inputs.platform == 'linux'
+        run: tar -czf DialogMonitor-linux-x64.tar.gz -C dist DialogMonitor
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DialogMonitor-${{ inputs.platform }}-x64
+          path: DialogMonitor-${{ inputs.platform }}-x64.*
+          if-no-files-found: error

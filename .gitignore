@@ -1,0 +1,7 @@
+browser_data/
+build/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+*.exe
