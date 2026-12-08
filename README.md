@@ -10,6 +10,18 @@ Open [Releases](../../releases) and download `DialogMonitor-windows-x64.zip` fro
 
 You need Google Chrome, internet access, and a MyDialog account. The packaged download does not require a separate Python installation.
 
+## Download for Linux
+
+Download `DialogMonitor-linux-x64.tar.gz` from [Releases](../../releases). From the folder containing the download, run:
+
+```sh
+mkdir -p ~/DialogMonitor
+tar -xzf DialogMonitor-linux-x64.tar.gz -C ~/DialogMonitor
+~/DialogMonitor/DialogMonitor
+```
+
+The Linux x64 download was tested on Ubuntu 26.04 Desktop with Google Chrome.
+
 ## Connect your account
 
 1. Open the app and select **Connect Account**.
@@ -43,7 +55,7 @@ python -m pip install -r requirements-build.txt
 python -m PyInstaller --clean --noconfirm DialogMonitor.spec
 ```
 
-The executable is written to `dist/`. The manual **Build desktop downloads** workflow packages Windows x64 and Linux x64 separately. Linux distribution support will be listed when a tested Linux download is available.
+The executable is written to `dist/`. The manual **Build desktop downloads** workflow packages Windows x64 and Linux x64 separately.
 
 ## Contributing
 
