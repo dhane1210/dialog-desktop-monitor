@@ -1,6 +1,8 @@
 name: Build desktop downloads
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       platform:
@@ -16,22 +18,29 @@ permissions:
 
 jobs:
   package:
-    runs-on: ${{ inputs.platform == 'windows' && 'windows-2022' || 'ubuntu-24.04' }}
+    name: Package desktop app
+    runs-on: ${{ inputs.platform == 'linux' && 'ubuntu-24.04' || 'windows-2022' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-build.txt
       - run: python -m PyInstaller --clean --noconfirm DialogMonitor.spec
       - name: Package Windows
-        if: inputs.platform == 'windows'
+        if: runner.os == 'Windows'
         shell: pwsh
         run: Compress-Archive -LiteralPath dist/DialogMonitor.exe -DestinationPath DialogMonitor-windows-x64.zip
       - name: Package Linux
-        if: inputs.platform == 'linux'
+        if: runner.os == 'Linux'
         run: tar -czf DialogMonitor-linux-x64.tar.gz -C dist DialogMonitor
-      - uses: actions/upload-artifact@v4
+      - name: Verify Windows archive
+        if: runner.os == 'Windows'
+        run: python -m zipfile -t DialogMonitor-windows-x64.zip
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v6
         with:
           name: DialogMonitor-${{ inputs.platform }}-x64
           path: DialogMonitor-${{ inputs.platform }}-x64.*
