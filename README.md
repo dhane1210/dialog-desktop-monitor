@@ -6,7 +6,7 @@ An unofficial desktop widget for checking your MyDialog data allowance and accou
 
 ## Download for Windows
 
-Open [Releases](../../releases) and download `DialogMonitor-windows-x64.zip` when v2.0.0 is available. Extract it to a folder you can write to, such as a folder in Documents, and open `DialogMonitor.exe`.
+Open [Releases](../../releases) and download `DialogMonitor-windows-x64.zip` from the v2.0.0 release. Extract it to a folder you can write to, such as a folder in Documents, and open `DialogMonitor.exe`.
 
 You need Google Chrome, internet access, and a MyDialog account. The packaged download does not require a separate Python installation.
 
@@ -44,6 +44,10 @@ python -m PyInstaller --clean --noconfirm DialogMonitor.spec
 ```
 
 The executable is written to `dist/`. The manual **Build desktop downloads** workflow packages Windows x64 and Linux x64 separately. Linux distribution support will be listed when a tested Linux download is available.
+
+## Contributing
+
+Create a short-lived branch from `main` and open a pull request. Wait for the **Package desktop app** check to pass, then squash-merge. Release builds use version tags and the manual **Build desktop downloads** workflow. Publish an archive after testing that exact build on its target desktop.
 
 ## Disclaimer
 
